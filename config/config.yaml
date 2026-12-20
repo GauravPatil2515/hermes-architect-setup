@@ -112,7 +112,7 @@ memory:
 delegation:
   provider: kilocode
   model: nvidia/nemotron-3.5-super-vl:free
-  max_concurrent_children: 3
+  max_concurrent_children: 1
   max_spawn_depth: 1
   max_iterations: 9999
   # OPTIONAL: If using the official advanced-delegation plugin, switch backend to model_map
