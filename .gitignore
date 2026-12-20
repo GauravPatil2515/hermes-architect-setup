@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+auth.json
+*.bak*
+.DS_Store
+__pycache__/
