@@ -98,11 +98,11 @@ display:
   busy_ack_detail: true
 stt:
   enabled: true
-  provider: hermes_local_voice
   local:
     model: base
   openai:
     model: whisper-1
+  provider: hermes_local_voice
 memory:
   memory_enabled: true
   user_profile_enabled: true
@@ -192,10 +192,54 @@ mcp_servers:
     url: https://mcp.invideo.io/mcp
     auth: oauth
     enabled: false
+  vercel:
+    url: https://mcp.vercel.com
+    enabled: true
+    auth: oauth
+    tools:
+      include:
+        - list_teams
+        - get_team
+        - list_projects
+        - get_project
+        - create_project
+        - list_deployments
+        - get_deployment
+        - list_deployment_events
+        - get_runtime_logs
+        - get_runtime_errors
+        - get_project_env
+        - filter_project_envs
+        - create_project_env
+        - edit_project_env
+        - list_project_domains
+        - get_project_domain
+        - add_project_domain
+        - verify_project_domain
+        - list_domains
+        - get_domain_config
+        - get_deployment_file_contents
+        - list_deployment_files
+        - create_deployment
+        - cancel_deployment
+        - request_rollback
+        - search_vercel_documentation
+        - get_git_deployment_context
+        - list_project_routes
+        - get_firewall_config
+        - get_active_attack_status
+        - list_aliases
+        - get_access_to_vercel_url
+        - web_fetch_vercel_url
+        - get_auth_user
+        - aggregate_pageviews
+        - count_pageviews
 fallback:
   min_switch_reset_seconds: 30
 plugins:
-  enabled: []
+  enabled:
+    - hermes-local-voice
+    - obsidian
   disabled:
     - google
     - hermes-mobile-app-connector
@@ -208,3 +252,7 @@ _default_plugins_installed:
   - weixin
 voice:
   voice_chat_mode: chained
+command_allowlist:
+  - script execution via -e/-c flag
+  - script execution via heredoc
+  - shell execution via heredoc
