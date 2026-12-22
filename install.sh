@@ -60,9 +60,10 @@ else
   grep -q '^KILOCODE_BASE_URL=' "$PROFILE_DIR/.env" || printf '\nKILOCODE_BASE_URL=https://api.kilo.ai/api/gateway\n' >> "$PROFILE_DIR/.env"
 fi
 
-echo "Installing custom skill backend-fastapi-pg..."
-mkdir -p "$PROFILE_DIR/skills/backend-fastapi-pg"
+echo "Installing custom skills (backend-fastapi-pg, obsidian-vault-cache)..."
+mkdir -p "$PROFILE_DIR/skills/backend-fastapi-pg" "$PROFILE_DIR/skills/obsidian-vault-cache"
 cp "$REPO_DIR/skills/backend-fastapi-pg/SKILL.md" "$PROFILE_DIR/skills/backend-fastapi-pg/SKILL.md"
+cp "$REPO_DIR/skills/obsidian-vault-cache/SKILL.md" "$PROFILE_DIR/skills/obsidian-vault-cache/SKILL.md"
 
 if [[ "$INSTALL_SKILLS" == true ]]; then
   if command -v npx >/dev/null 2>&1; then

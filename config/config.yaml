@@ -1,5 +1,5 @@
 model:
-  default: claude-sonnet-5-5
+  default: claude-sonnet-5-6
   provider: anthropic
   rate_limit_delay: 1.5
 fallback_model:
@@ -98,6 +98,7 @@ display:
   busy_ack_detail: true
 stt:
   enabled: true
+  provider: hermes_local_voice
   local:
     model: base
   openai:
@@ -126,7 +127,7 @@ delegation:
   #     deep_review:
   #       description: "Complex architecture, security/RLS audit, tricky race conditions"
   #       provider: anthropic
-  #       model: claude-sonnet-5-5
+  #       model: claude-sonnet-5-6
 
 auxiliary:
   compression:
